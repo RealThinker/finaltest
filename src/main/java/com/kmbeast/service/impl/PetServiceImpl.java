@@ -30,7 +30,6 @@ import java.util.stream.Collectors;
 /**
  * 宠物信息业务逻辑实现类
  *
- * @author B站「程序员辰星」原创出品
  */
 @Service
 public class PetServiceImpl implements PetService {
@@ -155,9 +154,13 @@ public class PetServiceImpl implements PetService {
      */
     @Override
     public Result<List<PetListItemVO>> recommend() {
+//        如果有推荐，则返回推荐
         PetQueryDto petQueryDto = new PetQueryDto();
         petQueryDto.setIsRecommend(IsRecommendEnum.RECOMMEND.getStatus());
         List<PetListItemVO> petListItemVOS = petMapper.queryListItem(petQueryDto);
+        // ↑ 设置 isRecommend = true（推荐状态）
+
+        // 2. 查询推荐的宠物列表
         if (!petListItemVOS.isEmpty()) {
             return ApiResult.success(petListItemVOS);
         }
@@ -174,8 +177,8 @@ public class PetServiceImpl implements PetService {
      *
      * @param count 期望拿到的条数
      * @return Result<List < PetListItemVO>> 通用返回封装类
-     * @author B站「程序员辰星」原创出品
      */
+//    协同过滤算法实现智能推荐
     @Override
     public Result<List<PetListItemVO>> autoRecommend(Integer count) {
         List<Integer> petIds = petMapper.queryAllIds(); // 获取全部的宠物ID列表

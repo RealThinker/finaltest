@@ -7,7 +7,7 @@ import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
 /**
- * 分页切面
+ * 实现自动分页功能
  */
 @Aspect
 @Component
